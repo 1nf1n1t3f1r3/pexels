@@ -5,7 +5,7 @@ class PexelsClient
 
   def initialize
     @headers = {
-      "Authorization" => ENV["PEXELS_API_KEY"] # ⚡ keep it secret!
+      "Authorization" => Rails.application.credentials.pexels[:api_key]
     }
   end
 
