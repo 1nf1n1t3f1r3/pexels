@@ -1,21 +1,28 @@
 <!-- app/views/static_pages/home.html.erb -->
+
 <h1>Pexels Collection Viewer</h1>
 
 <%= form_with url: root_path, method: :get, local: true do %>
-  <div>
-    <%= label_tag :collection_id, "Enter Pexels Collection ID:" %>
-    <%= text_field_tag :collection_id, params[:collection_id] %>
-  </div>
-  <div>
-    <%= submit_tag "Show Photos" %>
-  </div>
+  <%= label_tag :collection_id, "Enter Collection ID:" %>
+  <%= text_field_tag :collection_id, params[:collection_id] %>
+  <%= submit_tag "Show Media" %>
 <% end %>
 
-<% if @photos.present? %>
-  <h2>Photos:</h2>
-  <div class="photos">
-<% @photos.each do |photo| %>
-  <img src="<%= photo["src"]["medium"] %>" alt="<%= photo["photographer"] %>">
-<% end %>
+<% if @items.present? %>
+  <h2>Gallery</h2>
+
+  <div class="gallery">
+    <% @items.each do |item| %>
+      <div class="media-item">
+        <% if item[:type] == "photo" %>
+          <img src="<%= item[:url] %>" alt="<%= item[:alt] %>">
+        <% elsif item[:type] == "video" %>
+          <video controls>
+            <source src="<%= item[:url] %>" type="video/mp4">
+          </video>
+        <% end %>
+		<%= debug(@items) %>
+      </div>
+    <% end %>
   </div>
 <% end %>
