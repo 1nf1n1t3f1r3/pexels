@@ -14,8 +14,8 @@
 <% if @photos.present? %>
   <h2>Photos:</h2>
   <div class="photos">
-    <% @photos.each do |photo| %>
-      <img src="<%= photo["src"]["medium"] %>" alt="<%= photo["photographer"] %>">
-    <% end %>
+<% @photos.each do |photo| %>
+  <img src="<%= photo["src"]["medium"] %>" alt="<%= photo["photographer"] %>">
+<% end %>
   </div>
 <% end %>
